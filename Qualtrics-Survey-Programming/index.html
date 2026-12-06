@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Satisfaction Survey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="survey-container">
+        <h1>Customer Satisfaction Survey</h1>
+        <p class="subtitle">We value your feedback. Please complete this short survey.</p>
+
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+
+        <form id="survey-form">
+
+            <!-- Question 1 -->
+            <div class="question">
+                <label>1. How satisfied are you with our service?</label>
+                <div id="satisfaction-options"></div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question">
+                <label>2. Would you recommend our service?</label>
+                <div class="options">
+                    <label><input type="radio" name="recommend" value="Yes" required> Yes</label>
+                    <label><input type="radio" name="recommend" value="No"> No</label>
+                </div>
+            </div>
+
+            <!-- Question 3: Display Logic -->
+            <div class="question" id="improvement-question" hidden>
+                <label>3. What could we improve?</label>
+                <textarea id="improvement" rows="3"
+                    placeholder="Tell us how we can improve..."></textarea>
+            </div>
+
+            <!-- Question 4: Skip Logic -->
+            <div class="question">
+                <label>4. How often do you use our service?</label>
+                <select id="frequency" required>
+                    <option value="">Select an option</option>
+                    <option value="Daily">Daily</option>
+                    <option value="Weekly">Weekly</option>
+                    <option value="Monthly">Monthly</option>
+                    <option value="Rarely">Rarely</option>
+                </select>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question" id="additional-question" hidden>
+                <label>5. What do you like most about our service?</label>
+                <input type="text" id="favorite"
+                    placeholder="Enter your response">
+            </div>
+
+            <button type="submit" id="submit-button">Submit Survey</button>
+
+        </form>
+
+        <div id="thank-you" hidden>
+            <h2>Thank You!</h2>
+            <p>Your survey response has been recorded.</p>
+            <button type="button" id="download-button">Download Responses (CSV)</button>
+        </div>
+
+        <p id="error-message"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
